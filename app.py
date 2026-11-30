@@ -31,7 +31,7 @@ st.set_page_config(
 # 2. SETTINGS YOU CAN CHANGE
 # ---------------------------------------------------------------------
 # Folder where your dataset may be saved (raw string 'r' keeps Windows backslashes safe)
-PROJECT_FOLDER = Path(r"C:\Users\bts\OneDrive\Desktop\IBM DATA SCIENCE")
+PROJECT_FOLDER = Path(__file__).resolve().parent
 
 # Festive colour palette (orange -> gold -> red -> maroon) used by every chart
 DIWALI = ["#E85D04", "#FAA307", "#DC2F02", "#9D0208", "#F48C06", "#6A040F", "#FFBA08", "#370617"]
@@ -80,7 +80,10 @@ def find_dataset():
             continue                                         # skip folders that do not exist
         for pattern in ("*", "*/*"):                         # inside the folder + one level deeper
             for f in folder.glob(pattern):
-                if f.is_file() and f.suffix.lower() in (".csv", ".xlsx", ".xls") and "diwali" in f.name.lower():
+                if f.is_file() and f.suffix.lower() in (".csv", ".xlsx", ".xls")and (
+    "diwali" in f.name.lower()
+    or f.name.lower() == "dataset.csv"
+):
                     return f
     return None
 
